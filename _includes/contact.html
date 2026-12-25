@@ -6,19 +6,19 @@
         <div class="section-heading">Contact</div>
         <dl class="contact-list">
             {% if site.email and site.email != "" %}
-            <dt>EMAIL</dt>
+            <dt>Email</dt>
             <dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
             {% endif %}
             {% if site.phone and site.phone != "" %}
-            <dt>PHONE</dt>
+            <dt>Phone</dt>
             <dd><a href="tel:{{ site.phone | remove: ' ' | remove: '-' }}">{{ site.phone }}</a></dd>
             {% endif %}
             {% if site.linkedin_url and site.linkedin_url != "" %}
-            <dt>LINKEDIN</dt>
+            <dt>LinkedIn</dt>
             <dd><a href="{{ site.linkedin_url }}" target="_blank" rel="noopener">{{ site.linkedin_url | remove: "https://" | remove: "www." | split: "/" | join: "/" }}</a></dd>
             {% endif %}
             {% if site.instagram_username and site.instagram_username != "" %}
-            <dt>INSTAGRAM</dt>
+            <dt>Instagram</dt>
             <dd><a href="https://www.instagram.com/{{ site.instagram_username }}" target="_blank" rel="noopener">@{{ site.instagram_username }}</a></dd>
             {% endif %}
         </dl>

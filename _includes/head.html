@@ -2,7 +2,7 @@
     {% comment %} ?v= changes on every build, so browsers fetch fresh files after each push {% endcomment %}
     {% capture v %}{{ site.time | date: '%s' }}{% endcapture %}
     <meta charset="utf-8">
-    <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+    <title>{% capture t %}{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}{% endcapture %}{{ t | downcase }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link rel="stylesheet" href="{{ '/vendor/css/normalize.css' | relative_url }}"/>
@@ -15,5 +15,7 @@
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ v }}"/>
     <link rel="stylesheet" href="{{ '/assets/css/card.css' | relative_url }}?v={{ v }}"/>
     <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}?v={{ v }}"/>
-    <link rel="shortcut icon" href="{{ '/assets/images/favicon.ico' | relative_url }}" />
+    <link rel="icon" href="{{ '/assets/images/favicon.ico' | relative_url }}?v={{ v }}" sizes="any">
+    <link rel="icon" type="image/png" href="{{ '/assets/images/favicon-32.png' | relative_url }}?v={{ v }}">
+    <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}?v={{ v }}">
 </head>

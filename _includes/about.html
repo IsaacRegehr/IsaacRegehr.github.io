@@ -2,12 +2,13 @@
     <section class="section about" id="about">
         <div id="about-text">
             <div class="section-heading">About</div>
+            {% comment %} links to other websites open in a new tab {% endcomment %}
             <div class="about-body">
                 {% if site.profile_picture %}
                 <img src="{{ site.profile_picture | relative_url }}" class="about-photo" alt="{{ site.title }}"/>
                 {% endif %}
                 <div class="paragraph-text markdown-text">
-                    {% for doc in site.about %}{{ doc.content | markdownify }}{% endfor %}
+                    {% for doc in site.about %}{{ doc.content | markdownify | replace: '<a href="http', '<a target="_blank" rel="noopener" href="http' }}{% endfor %}
                     {% if site.resume_url and site.resume_url != "" %}
                     <p class="about-resume"><a href="{{ site.resume_url }}" target="_blank" rel="noopener">Résumé &rarr;</a></p>
                     {% endif %}

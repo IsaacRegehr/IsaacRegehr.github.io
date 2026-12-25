@@ -344,12 +344,10 @@ body.subpage,
   }
 }
 
-/* the name: capitals, styled like the menu links */
+/* the name: styled like the menu links */
 .head-title,
 .page-nav-name {
   font-family: 'IBM Plex Mono', Menlo, Consolas, monospace;
-  font-weight: bold;
-  text-transform: uppercase;
 }
 
 /* Contact: label on the left, detail on the right (stacked on phones) */
@@ -393,15 +391,32 @@ body.subpage,
   }
 }
 
-/* Contact: blinking cursor while the details are typed out */
+/* Contact: blinking cursor while the details are typed out.
+   It takes up no space, so the text around it never moves. */
 .type-cursor {
   display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+.type-cursor::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  bottom: -0.2em;
   width: 0.6em;
   height: 1.15em;
-  margin-left: 3px;
-  vertical-align: text-bottom;
   background: #eee;
   animation: type-blink 1s steps(1) infinite;
+}
+
+.type-rest {
+  visibility: hidden;
+}
+
+.contact-list a.typing {
+  border-bottom-color: transparent;
 }
 
 @keyframes type-blink {
@@ -427,4 +442,10 @@ body.subpage,
 /* no bold text anywhere (icons and **bold** in the text files are left alone) */
 body *:not(.fas):not(.fab):not(.far):not(strong):not(b) {
   font-weight: 400 !important;
+}
+
+/* everything shown in lower case (the files keep their normal capitals) */
+body,
+body * {
+  text-transform: lowercase !important;
 }
