@@ -28,6 +28,7 @@
     a.classList.add('typing');
     lines.push({ a: a, done: done, rest: rest, text: text });
   }
+  document.documentElement.classList.remove('type-wait');   // ready: stop hiding them
 
   var line = 0, letter = 0;
   function step() {

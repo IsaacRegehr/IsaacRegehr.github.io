@@ -4,6 +4,14 @@
 <div class="section-wrapper">
     <section class="section contact" id="contact">
         <div class="section-heading">Contact</div>
+        {% comment %} hide the details until they start being typed, so they don't flash;
+           if the typing script never runs, show them after 2 seconds anyway {% endcomment %}
+        <script>
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.documentElement.classList.add('type-wait');
+                setTimeout(function () { document.documentElement.classList.remove('type-wait'); }, 2000);
+            }
+        </script>
         <dl class="contact-list">
             {% if site.email and site.email != "" %}
             <dt>Email</dt>

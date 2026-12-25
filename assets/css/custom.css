@@ -411,7 +411,8 @@ body.subpage,
   animation: type-blink 1s steps(1) infinite;
 }
 
-.type-rest {
+.type-rest,
+.type-wait .contact-list dd a {
   visibility: hidden;
 }
 
