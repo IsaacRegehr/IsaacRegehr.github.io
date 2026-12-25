@@ -1,0 +1,30 @@
+<div class="section-wrapper">
+    <section class="section philosophy" id="philosophy">
+        <div class="full-width">
+            <div class="section-heading">Philosophy</div>
+
+            <div class="blogs-wrapper">
+                {% assign writings = site.philosophy | sort: "date" | reverse %}
+                {% for writing in writings %}
+                {% if writing.link contains "://" %}
+                    {% assign url = writing.link %}
+                {% else %}
+                    {% assign url = writing.link | prepend: "/assets/writings/" | relative_url %}
+                {% endif %}
+                <a class="blog-post" href="{{ url }}">
+                    <div class="blog-link">
+                        <h3>{{ writing.title }}</h3>
+                        {% assign blurb = writing.content | strip %}
+                        {% if blurb != "" %}
+                        <div class="paragraph-text-normal writing-blurb">{{ blurb | markdownify }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="blog-goto-link">
+                        <i class="fas fa-angle-right"></i>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div>

@@ -1,2 +1,86 @@
-# IsaacRegehr.github.io
-My website
+# My website
+
+**https://isaacregehr.github.io**
+
+## What to edit
+
+- **About text:** `_about/about.md`
+- **Ceramics:** one file per piece in `_ceramics/`
+- **Philosophy:** one file per writing in `_philosophy/`
+- **Name, email, Instagram, resume link, profile photo:** `_config.yml`
+
+Don't touch the other folders.
+
+## Add a ceramics piece
+
+1. Put the photo in `assets/images/ceramics/`
+2. Copy any file in `_ceramics/`, rename it, and change it:
+
+```
+---
+title: Blue Bowl
+image: blue-bowl.jpg
+date: 2025-03-14
+---
+Stoneware, blue glaze.
+```
+
+## Add a writing
+
+Copy any file in `_philosophy/`, rename it, and change it:
+
+```
+---
+title: On Time
+link: https://example.com/my-essay
+date: 2025-03-14
+---
+A short summary.
+```
+
+For a PDF: put it in `assets/writings/` and write `link: my-essay.pdf`
+
+## Tips
+
+- Keep the `---` lines.
+- Put a space after each `:`
+- File names: no spaces, no capitals. `blue-bowl.jpg`, not `Blue Bowl.JPG`
+- Newest `date` shows first.
+
+## Publish your changes
+
+First time only:
+
+```
+git clone https://github.com/IsaacRegehr/IsaacRegehr.github.io.git
+cd IsaacRegehr.github.io
+```
+
+Every time:
+
+```
+git pull
+git add .
+git commit -m "say what you changed"
+git push
+```
+
+The site updates in a minute or two.
+
+## Preview on your computer (optional)
+
+First time only:
+
+```
+bundle install
+```
+
+Every time:
+
+```
+bundle exec jekyll serve --livereload
+```
+
+Open http://localhost:4000 in your browser. Stop with `Ctrl+C`.
+
+If you change `_config.yml`, stop and start it again.

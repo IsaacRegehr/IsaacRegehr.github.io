@@ -1,0 +1,24 @@
+<div class="section-wrapper">
+    <section class="section about" id="about">
+        <div id="about-text">
+            <div class="section-heading">About</div>
+            <div class="paragraph-text justify-text markdown-text">
+                {% for doc in site.about %}{{ doc.content | markdownify }}{% endfor %}
+            </div>
+            {% if site.email != "" or site.instagram_username != "" %}
+            <div class="extra-links">
+                {% if site.email != "" %}
+                <span class="hint--bottom bottom-link" aria-label="Email">
+                    <a href="mailto:{{ site.email }}"><i class="head-icon fas fa-envelope"></i></a>
+                </span>
+                {% endif %}
+                {% if site.instagram_username != "" %}
+                <span class="hint--bottom bottom-link" aria-label="Instagram">
+                    <a href="https://www.instagram.com/{{ site.instagram_username }}"><i class="head-icon fab fa-instagram"></i></a>
+                </span>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </section>
+</div>

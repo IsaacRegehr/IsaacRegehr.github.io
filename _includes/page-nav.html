@@ -1,0 +1,12 @@
+<header class="page-nav">
+    <a class="page-nav-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="page-nav-links">
+        <a href="{{ '/' | relative_url }}">HOME</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="active"{% endif %}>ABOUT</a>
+        <a href="{{ '/ceramics/' | relative_url }}"{% if page.url == '/ceramics/' %} class="active"{% endif %}>CERAMICS</a>
+        <a href="{{ '/philosophy/' | relative_url }}"{% if page.url == '/philosophy/' %} class="active"{% endif %}>PHILOSOPHY</a>
+        {% if site.resume_url != "" %}
+        <a href="{{ site.resume_url }}" target="_blank" rel="noopener">RESUME</a>
+        {% endif %}
+    </nav>
+</header>

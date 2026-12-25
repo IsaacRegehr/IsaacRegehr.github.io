@@ -1,0 +1,27 @@
+<div class="section-wrapper">
+    <section class="section ceramics" id="ceramics">
+        <div class="full-width">
+            <div class="section-heading">Ceramics</div>
+
+            <div class="ceramics-grid">
+                {% assign pieces = site.ceramics | sort: "date" | reverse %}
+                {% for piece in pieces %}
+                {% assign photo = piece.image | prepend: "/assets/images/ceramics/" | relative_url %}
+                <div class="card radius shadowDepth1">
+                    <div class="card__image ceramics-image border-tlr-radius">
+                        <a href="{{ photo }}">
+                            <img src="{{ photo }}" alt="{{ piece.title }}" loading="lazy" class="border-tlr-radius">
+                        </a>
+                    </div>
+                    <div class="card__content card__padding">
+                        <article class="card__article">
+                            <h2>{{ piece.title }}</h2>
+                            <div class="paragraph-text-normal">{{ piece.content | markdownify }}</div>
+                        </article>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,27 @@
+# ---------------------------------------------------------------
+#  Your details. Edit these, save, and push.
+#  Leave a value empty ("") to hide it.
+# ---------------------------------------------------------------
+title: Isaac Regehr
+email: ""
+instagram_username: ""
+
+# Link for the RESUME button (e.g. a Google Drive link)
+resume_url: ""
+
+# Your photo at the top of the page. Put the file in assets/images/
+profile_picture: assets/images/profile.svg
+
+# ---------------------------------------------------------------
+#  Site settings. You should not need to touch anything below.
+# ---------------------------------------------------------------
+markdown: kramdown
+exclude: [README.md, Gemfile, Gemfile.lock, LICENSE, vendor/bundle]
+
+collections:
+  about:
+    output: false
+  ceramics:
+    output: false
+  philosophy:
+    output: false
