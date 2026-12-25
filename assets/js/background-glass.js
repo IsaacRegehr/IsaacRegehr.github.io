@@ -286,6 +286,14 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function start(canvas) {
+    // Pin the canvas to the box it sits in, and size it from that box.
+    // This keeps it from growing on its own, even if the browser still has
+    // an older stylesheet cached.
+    var box = canvas.parentElement;
+    canvas.style.cssText += ';position:absolute;top:0;left:0;width:100%;height:100%;display:block;z-index:-1;';
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    box.style.isolation = 'isolate';
+
     var gl = canvas.getContext('webgl2', { antialias: false, alpha: false });
     if (!gl) return;
 
@@ -333,9 +341,10 @@
     gl.uniform2f(gl.getUniformLocation(prog, 'uShift'), shift, shift * 0.6);
 
     function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var w = Math.round(canvas.clientWidth * dpr);
-      var h = Math.round(canvas.clientHeight * dpr);
+      // the moving one is drawn at normal density: 4x less work on Retina screens
+      var dpr = moving ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+      var w = Math.round(box.clientWidth * dpr);
+      var h = Math.round(box.clientHeight * dpr);
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;

@@ -1,4 +1,6 @@
 <head>
+    {% comment %} ?v= changes on every build, so browsers fetch fresh files after each push {% endcomment %}
+    {% capture v %}{{ site.time | date: '%s' }}{% endcapture %}
     <meta charset="utf-8">
     <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +10,8 @@
     <link href="https://fonts.googleapis.com/css?family=PT+Sans" rel="stylesheet">
     <link rel="stylesheet" href="{{ '/vendor/css/hint.base.min.css' | relative_url }}"/>
     <link rel="stylesheet" href="{{ '/vendor/css/semi-transparent-buttons.css' | relative_url }}"/>
-    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}"/>
-    <link rel="stylesheet" href="{{ '/assets/css/card.css' | relative_url }}"/>
-    <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}"/>
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ v }}"/>
+    <link rel="stylesheet" href="{{ '/assets/css/card.css' | relative_url }}?v={{ v }}"/>
+    <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}?v={{ v }}"/>
     <link rel="shortcut icon" href="{{ '/assets/images/favicon.ico' | relative_url }}" />
 </head>
