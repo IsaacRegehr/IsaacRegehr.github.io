@@ -1,0 +1,27 @@
+{% comment %}
+  The Contact page. The details come from _config.yml; an empty one is hidden.
+{% endcomment %}
+<div class="section-wrapper">
+    <section class="section contact" id="contact">
+        <div class="section-heading">Contact</div>
+        <dl class="contact-list">
+            {% if site.email and site.email != "" %}
+            <dt>EMAIL</dt>
+            <dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
+            {% endif %}
+            {% if site.phone and site.phone != "" %}
+            <dt>PHONE</dt>
+            <dd><a href="tel:{{ site.phone | remove: ' ' | remove: '-' }}">{{ site.phone }}</a></dd>
+            {% endif %}
+            {% if site.linkedin_url and site.linkedin_url != "" %}
+            <dt>LINKEDIN</dt>
+            <dd><a href="{{ site.linkedin_url }}" target="_blank" rel="noopener">{{ site.linkedin_url | remove: "https://" | remove: "www." | split: "/" | join: "/" }}</a></dd>
+            {% endif %}
+            {% if site.instagram_username and site.instagram_username != "" %}
+            <dt>INSTAGRAM</dt>
+            <dd><a href="https://www.instagram.com/{{ site.instagram_username }}" target="_blank" rel="noopener">@{{ site.instagram_username }}</a></dd>
+            {% endif %}
+        </dl>
+    </section>
+</div>
+<script src="{{ '/assets/js/type-contact.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

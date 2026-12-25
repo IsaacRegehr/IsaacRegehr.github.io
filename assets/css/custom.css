@@ -127,6 +127,8 @@ a.blog-post {
 
 .page-nav-name {
   font-size: 1.5rem;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
 }
 
 /* laid out the same on every page, so the links don't move when you click */
@@ -315,4 +317,109 @@ body.subpage,
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
+}
+
+/* About: square photo beside the text (above it on phones) */
+.about-body {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.about-body .paragraph-text {
+  margin-top: 0;
+}
+
+.about-photo {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+@media screen and (max-width: 600px) {
+  .about-body {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* the name: capitals, styled like the menu links */
+.head-title,
+.page-nav-name {
+  font-family: 'IBM Plex Mono', Menlo, Consolas, monospace;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Contact: label on the left, detail on the right (stacked on phones) */
+.contact-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 18px 40px;
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+.contact-list dt {
+  color: #777;
+  font-weight: bold;
+}
+
+.contact-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-list a {
+  color: #eee;
+  text-decoration: none;
+  border-bottom: 1px solid #444;
+}
+
+.contact-list a:hover {
+  border-bottom-color: #eee;
+}
+
+@media screen and (max-width: 600px) {
+  .contact-list {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .contact-list dd {
+    margin-bottom: 18px;
+  }
+}
+
+/* Contact: blinking cursor while the details are typed out */
+.type-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: #eee;
+  animation: type-blink 1s steps(1) infinite;
+}
+
+@keyframes type-blink {
+  50% { opacity: 0; }
+}
+
+/* About: link to the résumé under the text */
+.about-resume a {
+  color: #eee;
+  text-decoration: none;
+  border-bottom: 1px solid #444;
+}
+
+.about-resume a:hover {
+  border-bottom-color: #eee;
+}
+
+/* galleries without labels: just the photo, no line under it */
+.photo-only .card__image {
+  border-bottom: none;
 }

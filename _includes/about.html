@@ -2,23 +2,17 @@
     <section class="section about" id="about">
         <div id="about-text">
             <div class="section-heading">About</div>
-            <div class="paragraph-text markdown-text">
-                {% for doc in site.about %}{{ doc.content | markdownify }}{% endfor %}
-            </div>
-            {% if site.email != "" or site.instagram_username != "" %}
-            <div class="extra-links">
-                {% if site.email != "" %}
-                <span class="hint--bottom bottom-link" aria-label="Email">
-                    <a href="mailto:{{ site.email }}"><i class="head-icon fas fa-envelope"></i></a>
-                </span>
+            <div class="about-body">
+                {% if site.profile_picture %}
+                <img src="{{ site.profile_picture | relative_url }}" class="about-photo" alt="{{ site.title }}"/>
                 {% endif %}
-                {% if site.instagram_username != "" %}
-                <span class="hint--bottom bottom-link" aria-label="Instagram">
-                    <a href="https://www.instagram.com/{{ site.instagram_username }}"><i class="head-icon fab fa-instagram"></i></a>
-                </span>
-                {% endif %}
+                <div class="paragraph-text markdown-text">
+                    {% for doc in site.about %}{{ doc.content | markdownify }}{% endfor %}
+                    {% if site.resume_url and site.resume_url != "" %}
+                    <p class="about-resume"><a href="{{ site.resume_url }}" target="_blank" rel="noopener">Résumé &rarr;</a></p>
+                    {% endif %}
+                </div>
             </div>
-            {% endif %}
         </div>
     </section>
 </div>

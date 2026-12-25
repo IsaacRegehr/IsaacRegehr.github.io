@@ -3,6 +3,7 @@
   include.items  = the collection, e.g. site.ceramics
   include.folder = where the photos live, under assets/images/
   include.title  = the heading
+  include.labels = "no" to show only the photos (titles are still used as alt text)
 {% endcomment %}
 <div class="section-wrapper">
     <section class="section gallery" id="{{ include.folder }}">
@@ -13,18 +14,20 @@
                 {% assign pieces = include.items | sort: "date" | reverse %}
                 {% for piece in pieces %}
                 {% assign photo = piece.image | prepend: "/" | prepend: include.folder | prepend: "/assets/images/" | relative_url %}
-                <div class="card radius shadowDepth1">
+                <div class="card radius shadowDepth1{% if include.labels == "no" %} photo-only{% endif %}">
                     <div class="card__image gallery-image border-tlr-radius">
                         <a href="{{ photo }}">
                             <img src="{{ photo }}" alt="{{ piece.title }}" loading="lazy" class="border-tlr-radius">
                         </a>
                     </div>
+                    {% if include.labels != "no" %}
                     <div class="card__content card__padding">
                         <article class="card__article">
                             <h2>{{ piece.title }}</h2>
                             <div class="paragraph-text-normal">{{ piece.content | markdownify }}</div>
                         </article>
                     </div>
+                    {% endif %}
                 </div>
                 {% endfor %}
             </div>

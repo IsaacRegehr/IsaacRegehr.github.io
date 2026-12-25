@@ -8,7 +8,7 @@
 - **Ceramics:** one file per piece in `_ceramics/`
 - **Printmaking:** one file per print in `_printmaking/`
 - **Philosophy:** one file per writing in `_philosophy/`
-- **Name, email, Instagram, resume link, profile photo:** `_config.yml`
+- **Name, contact details (email, phone, LinkedIn, Instagram), resume link, profile photo:** `_config.yml`
 
 Don't touch the other folders.
 

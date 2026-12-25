@@ -3,9 +3,6 @@
     <canvas class="bg-canvas" aria-hidden="true"></canvas>
     <div class="bg-shade"></div>
     <div class="head-inner-wrap">
-        <div class="profile-pic-div animated">
-            <a href="{{ '/about/' | relative_url }}" class="profile-pic-link"><img src="{{ site.profile_picture | relative_url }}" class="profile-pic" alt="{{ site.title }}"/></a>
-        </div>
         <div class="head-name head-title animated" id="head-name">{{ site.title }}</div>
         <nav class="page-nav-links home-nav">
             <a href="{{ '/' | relative_url }}" class="active">HOME</a>
@@ -13,9 +10,7 @@
             <a href="{{ '/ceramics/' | relative_url }}">CERAMICS</a>
             <a href="{{ '/printmaking/' | relative_url }}">PRINTMAKING</a>
             <a href="{{ '/philosophy/' | relative_url }}">PHILOSOPHY</a>
-            {% if site.resume_url != "" %}
-            <a href="{{ site.resume_url }}" target="_blank" rel="noopener">RÉSUMÉ</a>
-            {% endif %}
+            <a href="{{ '/contact/' | relative_url }}">CONTACT</a>
         </nav>
     </div>
 </section>

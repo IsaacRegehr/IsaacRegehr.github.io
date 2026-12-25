@@ -3,11 +3,15 @@
 #  Leave a value empty ("") to hide it.
 # ---------------------------------------------------------------
 title: Isaac Regehr
-email: ""
+
+# Shown on the Contact page
+email: "is.cr.re.06@gmail.com"
+phone: "385 209 9004"
+linkedin_url: "https://www.linkedin.com/in/isaac-regehr-319ab9394/"
 instagram_username: ""
 
-# Link for the RESUME button (e.g. a Google Drive link)
-resume_url: ""
+# Link to your résumé, shown on the About page (e.g. a Google Drive link)
+resume_url: "https://docs.google.com/document/d/1SWSxBaDhpYqNhUHOEY_nQgXPHgvqftkK/edit"
 
 # Your photo at the top of the page. Put the file in assets/images/
 profile_picture: assets/images/profile.jpg
