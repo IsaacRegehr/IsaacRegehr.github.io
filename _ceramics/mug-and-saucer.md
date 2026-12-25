@@ -1,5 +1,5 @@
 ---
-title: Title
+title: Nerikomi Mug
 image: mug-and-saucer.jpg
 date: 2026-12-03
 ---
