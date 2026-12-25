@@ -10,10 +10,10 @@ instagram_username: ""
 resume_url: ""
 
 # Your photo at the top of the page. Put the file in assets/images/
-profile_picture: assets/images/profile.svg
+profile_picture: assets/images/profile.jpg
 
-# Moving background: "canopy" (trees from below), "glass" (stained glass) or "blobs" (wavy rings)
-background: glass
+# Moving background: "ascii" (windows in text), "glass" (stained glass), "canopy" (trees from below) or "blobs" (wavy rings)
+background: ascii
 
 # ---------------------------------------------------------------
 #  Site settings. You should not need to touch anything below.

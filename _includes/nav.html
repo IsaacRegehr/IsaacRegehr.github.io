@@ -7,14 +7,15 @@
             <a href="{{ '/about/' | relative_url }}" class="profile-pic-link"><img src="{{ site.profile_picture | relative_url }}" class="profile-pic" alt="{{ site.title }}"/></a>
         </div>
         <div class="head-name head-title animated" id="head-name">{{ site.title }}</div>
-        <div class="head-menu-wrap">
-            <a class="semi-transparent-button with-border nav-links" href="{{ '/about/' | relative_url }}">ABOUT</a>
-            <a class="semi-transparent-button with-border nav-links" href="{{ '/ceramics/' | relative_url }}">CERAMICS</a>
-            <a class="semi-transparent-button with-border nav-links" href="{{ '/printmaking/' | relative_url }}">PRINTMAKING</a>
-            <a class="semi-transparent-button with-border nav-links" href="{{ '/philosophy/' | relative_url }}">PHILOSOPHY</a>
+        <nav class="page-nav-links home-nav">
+            <a href="{{ '/' | relative_url }}" class="active">HOME</a>
+            <a href="{{ '/about/' | relative_url }}">ABOUT</a>
+            <a href="{{ '/ceramics/' | relative_url }}">CERAMICS</a>
+            <a href="{{ '/printmaking/' | relative_url }}">PRINTMAKING</a>
+            <a href="{{ '/philosophy/' | relative_url }}">PHILOSOPHY</a>
             {% if site.resume_url != "" %}
-            <a class="semi-transparent-button with-border nav-links" href="{{ site.resume_url }}" target="_blank" rel="noopener">RÉSUMÉ</a>
+            <a href="{{ site.resume_url }}" target="_blank" rel="noopener">RÉSUMÉ</a>
             {% endif %}
-        </div>
+        </nav>
     </div>
 </section>

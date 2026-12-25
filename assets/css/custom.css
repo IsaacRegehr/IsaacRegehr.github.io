@@ -1,33 +1,24 @@
 /* Changes on top of the theme's main.css and card.css */
 
-/* home buttons: one row, however many there are */
-.head-menu-wrap {
-  grid-template-columns: none;
-  grid-auto-flow: column;
-  width: max-content;
-}
-
-.head-menu-wrap .semi-transparent-button {
-  min-width: 130px;
-  max-width: none;
-  padding: 8px 14px;
+/* home page links: top right, lined up with the top bar on the other pages */
+.home-nav {
+  position: absolute;
+  top: 0;
+  right: 30px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  z-index: 1;
 }
 
 @media screen and (max-width: 600px) {
-  /* phones: buttons sit under the name instead of pinned to the bottom,
-     so they never overlap it */
-  .head-menu-wrap {
-    grid-auto-flow: row;
-    width: auto;
-    position: static;
-    transform: none;
-    margin-top: 30px;
+  .home-nav {
+    left: 0;
+    right: 0;
+    height: auto;
+    padding: 15px;
     justify-content: center;
-  }
-
-  .head {
-    padding: 40px 0;
-    box-sizing: border-box;
+    flex-wrap: wrap;
   }
 }
 
@@ -123,11 +114,12 @@ a.blog-post {
   flex-wrap: wrap;
   gap: 10px 20px;
   padding: 15px 30px;
-  background: url(../images/background.png);
-  font-family: 'PT Sans', Arial, Helvetica, sans-serif;
+  background: #000;
+  font-family: 'IBM Plex Mono', Menlo, Consolas, monospace;
 }
 
-.page-nav a {
+.page-nav a,
+.home-nav a {
   color: #fff;
   text-decoration: none;
   font-weight: bold;
@@ -137,9 +129,21 @@ a.blog-post {
   font-size: 1.5rem;
 }
 
+/* laid out the same on every page, so the links don't move when you click */
+.page-nav-links {
+  display: flex;
+  align-items: center;
+}
+
 .page-nav-links a {
   margin-left: 20px;
   opacity: 0.7;
+}
+
+/* always leave room for a scrollbar, so long pages don't shift the links left */
+html {
+  scrollbar-gutter: stable;
+  background: #000;
 }
 
 .page-nav-links a:hover,
@@ -154,13 +158,19 @@ a.blog-post {
   }
 
   .page-nav-links {
-    text-align: center;
+    justify-content: center;
+    flex-wrap: wrap;
   }
 
   .page-nav-links a {
-    margin: 0 6px;
-    font-size: 0.9rem;
+    margin: 0 5px;
+    font-size: 0.75rem;
     white-space: nowrap;
+  }
+
+  /* the monospace font is wide: keep the name on one line */
+  .head-title {
+    font-size: 2rem;
   }
 }
 
@@ -178,12 +188,6 @@ a.blog-post {
 
 .bg-canvas {
   display: block;
-  opacity: 0;
-  transition: opacity 1.5s ease;
-}
-
-.bg-canvas.is-live {
-  opacity: 1;
 }
 
 /* darkens the middle so the name and buttons stay readable */
@@ -212,6 +216,7 @@ a.blog-post {
 }
 
 .page-nav a,
+.home-nav a,
 .footer {
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
 }
@@ -225,10 +230,89 @@ a.blog-post {
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
 
-.head .semi-transparent-button {
-  background: rgba(0, 0, 0, 0.45);
+/* ---------------------------------------------------------------
+   Other pages: dark, to match the home page
+   --------------------------------------------------------------- */
+body.subpage,
+.subpage .section-wrapper {
+  background: #000;
 }
 
-.head .semi-transparent-button:hover {
-  background: #fff;
+.page-nav {
+  border-bottom: 1px solid #222;
+}
+
+.subpage .footer {
+  border-top: 1px solid #222;
+}
+
+.subpage .section-heading {
+  color: #fff;
+}
+
+.subpage .paragraph-text,
+.subpage .paragraph-text-normal {
+  color: #bbb;
+}
+
+.subpage .markdown-text a,
+.subpage .extra-links a {
+  color: #fff;
+}
+
+.subpage .card,
+.subpage .blog-post {
+  background: #111;
+  border: 1px solid #2a2a2a;
+  box-shadow: none;
+  transition: border-color .3s;
+}
+
+.subpage .card:hover,
+.subpage .blog-post:hover {
+  border-color: #666;
+}
+
+.subpage .card__image {
+  background: #1a1a1a;
+  border-bottom-color: #2a2a2a;
+}
+
+.subpage .gallery .card__article h2,
+.subpage a.blog-post {
+  color: #eee;
+}
+
+.subpage .blog-link {
+  border-right-color: #2a2a2a;
+}
+
+.subpage .blog-goto-link i {
+  color: #666;
+}
+
+/* ---------------------------------------------------------------
+   No flashing when moving between pages
+   --------------------------------------------------------------- */
+/* plain black under the backgrounds, in case they draw a moment late */
+#nav,
+.footer {
+  background: #000;
+}
+
+/* no slide-in of the photo and name each time the home page opens */
+.animated {
+  animation: none;
+}
+
+/* browsers that can: keep the old page up until the new one is ready,
+   then swap at once (no fade, nothing slides) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
 }
