@@ -3,9 +3,12 @@
 
     {% include head.html %}
 
-<body>
+{% assign bg = site.background | default: 'glass' %}
+<body class="bg-{{ bg }}">
 
     {% include nav.html %}
+
+    <script src="{{ '/assets/js/background-' | append: bg | append: '.js' | relative_url }}"></script>
 
 </body>
 </html>

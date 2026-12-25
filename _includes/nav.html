@@ -1,5 +1,7 @@
 
 <section class="head" id="nav">
+    <canvas class="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-shade"></div>
     <div class="head-inner-wrap">
         <div class="profile-pic-div animated">
             <a href="{{ '/about/' | relative_url }}" class="profile-pic-link"><img src="{{ site.profile_picture | relative_url }}" class="profile-pic" alt="{{ site.title }}"/></a>
@@ -8,9 +10,10 @@
         <div class="head-menu-wrap">
             <a class="semi-transparent-button with-border nav-links" href="{{ '/about/' | relative_url }}">ABOUT</a>
             <a class="semi-transparent-button with-border nav-links" href="{{ '/ceramics/' | relative_url }}">CERAMICS</a>
+            <a class="semi-transparent-button with-border nav-links" href="{{ '/printmaking/' | relative_url }}">PRINTMAKING</a>
             <a class="semi-transparent-button with-border nav-links" href="{{ '/philosophy/' | relative_url }}">PHILOSOPHY</a>
             {% if site.resume_url != "" %}
-            <a class="semi-transparent-button with-border nav-links" href="{{ site.resume_url }}" target="_blank" rel="noopener">RESUME</a>
+            <a class="semi-transparent-button with-border nav-links" href="{{ site.resume_url }}" target="_blank" rel="noopener">RÉSUMÉ</a>
             {% endif %}
         </div>
     </div>

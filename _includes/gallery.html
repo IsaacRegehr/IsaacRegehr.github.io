@@ -1,14 +1,20 @@
+{% comment %}
+  A grid of photo cards. Used by the Ceramics and Printmaking pages.
+  include.items  = the collection, e.g. site.ceramics
+  include.folder = where the photos live, under assets/images/
+  include.title  = the heading
+{% endcomment %}
 <div class="section-wrapper">
-    <section class="section ceramics" id="ceramics">
+    <section class="section gallery" id="{{ include.folder }}">
         <div class="full-width">
-            <div class="section-heading">Ceramics</div>
+            <div class="section-heading">{{ include.title }}</div>
 
-            <div class="ceramics-grid">
-                {% assign pieces = site.ceramics | sort: "date" | reverse %}
+            <div class="gallery-grid">
+                {% assign pieces = include.items | sort: "date" | reverse %}
                 {% for piece in pieces %}
-                {% assign photo = piece.image | prepend: "/assets/images/ceramics/" | relative_url %}
+                {% assign photo = piece.image | prepend: "/" | prepend: include.folder | prepend: "/assets/images/" | relative_url %}
                 <div class="card radius shadowDepth1">
-                    <div class="card__image ceramics-image border-tlr-radius">
+                    <div class="card__image gallery-image border-tlr-radius">
                         <a href="{{ photo }}">
                             <img src="{{ photo }}" alt="{{ piece.title }}" loading="lazy" class="border-tlr-radius">
                         </a>

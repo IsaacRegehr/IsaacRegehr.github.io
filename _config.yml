@@ -12,6 +12,9 @@ resume_url: ""
 # Your photo at the top of the page. Put the file in assets/images/
 profile_picture: assets/images/profile.svg
 
+# Moving background: "canopy" (trees from below), "glass" (stained glass) or "blobs" (wavy rings)
+background: glass
+
 # ---------------------------------------------------------------
 #  Site settings. You should not need to touch anything below.
 # ---------------------------------------------------------------
@@ -22,6 +25,8 @@ collections:
   about:
     output: false
   ceramics:
+    output: false
+  printmaking:
     output: false
   philosophy:
     output: false

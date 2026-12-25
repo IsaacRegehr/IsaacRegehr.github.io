@@ -6,15 +6,16 @@
 
 - **About text:** `_about/about.md`
 - **Ceramics:** one file per piece in `_ceramics/`
+- **Printmaking:** one file per print in `_printmaking/`
 - **Philosophy:** one file per writing in `_philosophy/`
 - **Name, email, Instagram, resume link, profile photo:** `_config.yml`
 
 Don't touch the other folders.
 
-## Add a ceramics piece
+## Add a ceramics piece or a print
 
-1. Put the photo in `assets/images/ceramics/`
-2. Copy any file in `_ceramics/`, rename it, and change it:
+1. Put the photo in `assets/images/ceramics/` (or `assets/images/printmaking/`)
+2. Copy any file in `_ceramics/` (or `_printmaking/`), rename it, and change it:
 
 ```
 ---

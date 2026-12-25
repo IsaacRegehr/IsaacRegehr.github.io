@@ -11,5 +11,8 @@
 
     {% include footer.html %}
 
+    {% assign bg = site.background | default: 'glass' %}
+    <script src="{{ '/assets/js/background-' | append: bg | append: '.js' | relative_url }}"></script>
+
 </body>
 </html>
