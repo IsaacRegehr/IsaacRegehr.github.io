@@ -423,3 +423,8 @@ body.subpage,
 .photo-only .card__image {
   border-bottom: none;
 }
+
+/* no bold text anywhere (icons and **bold** in the text files are left alone) */
+body *:not(.fas):not(.fab):not(.far):not(strong):not(b) {
+  font-weight: 400 !important;
+}
