@@ -13,7 +13,7 @@
             <div class="gallery-grid">
                 {% assign pieces = include.items | sort: "date" | reverse %}
                 {% for piece in pieces %}
-                {% assign photo = piece.image | prepend: "/" | prepend: include.folder | prepend: "/assets/images/" | relative_url %}
+                {% assign photo = piece.image | prepend: "/" | prepend: include.folder | prepend: "/files/" | relative_url %}
                 <div class="card radius shadowDepth1{% if include.labels == "no" %} photo-only{% endif %}">
                     <div class="card__image gallery-image border-tlr-radius">
                         <a href="{{ photo }}">

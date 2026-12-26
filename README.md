@@ -8,13 +8,14 @@
 - **Ceramics:** one file per piece in `_ceramics/`
 - **Printmaking:** one file per print in `_printmaking/`
 - **Philosophy:** one file per writing in `_philosophy/`
-- **Name, contact details (email, phone, LinkedIn, Instagram), resume link, profile photo:** `_config.yml`
+- **Name, contact details (email, phone, LinkedIn, Instagram), profile photo:** `_config.yml`
+- **Résumé:** put the PDF in `files/`, and set `resume:` at the top of `_about/about.md`
 
 Don't touch the other folders.
 
 ## Add a ceramics piece or a print
 
-1. Put the photo in `assets/images/ceramics/` (or `assets/images/printmaking/`)
+1. Put the photo in `files/ceramics/` (or `files/printmaking/`)
 2. Copy any file in `_ceramics/` (or `_printmaking/`), rename it, and change it:
 
 ```
@@ -39,7 +40,7 @@ date: 2025-03-14
 A short summary.
 ```
 
-For a PDF: put it in `assets/writings/` and write `link: my-essay.pdf`
+For a PDF: put it in `files/writings/` and write `link: my-essay.pdf`
 
 ## Tips
 

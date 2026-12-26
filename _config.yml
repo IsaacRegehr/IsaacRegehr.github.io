@@ -10,11 +10,8 @@ phone: "385 209 9004"
 linkedin_url: "https://www.linkedin.com/in/isaac-regehr-319ab9394/"
 instagram_username: ""
 
-# Link to your résumé, shown on the About page (e.g. a Google Drive link)
-resume_url: "https://docs.google.com/document/d/1SWSxBaDhpYqNhUHOEY_nQgXPHgvqftkK/edit"
-
-# Your photo at the top of the page. Put the file in assets/images/
-profile_picture: assets/images/profile.jpg
+# Your photo on the About page. Put the file in files/
+profile_picture: files/profile.jpg
 
 # Moving background: "ascii" (windows in text), "glass" (stained glass), "canopy" (trees from below) or "blobs" (wavy rings)
 background: ascii

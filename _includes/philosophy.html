@@ -9,7 +9,7 @@
                 {% if writing.link contains "://" %}
                     {% assign url = writing.link %}
                 {% else %}
-                    {% assign url = writing.link | prepend: "/assets/writings/" | relative_url %}
+                    {% assign url = writing.link | prepend: "/files/writings/" | relative_url %}
                 {% endif %}
                 <a class="blog-post" href="{{ url }}">
                     <div class="blog-link">
