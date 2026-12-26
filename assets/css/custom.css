@@ -257,7 +257,6 @@ body.subpage,
   color: #bbb;
 }
 
-.subpage .markdown-text a,
 .subpage .extra-links a {
   color: #fff;
 }
@@ -370,16 +369,6 @@ body.subpage,
   overflow-wrap: anywhere;
 }
 
-.contact-list a {
-  color: #eee;
-  text-decoration: none;
-  border-bottom: 1px solid #444;
-}
-
-.contact-list a:hover {
-  border-bottom-color: #eee;
-}
-
 @media screen and (max-width: 600px) {
   .contact-list {
     grid-template-columns: 1fr;
@@ -416,23 +405,8 @@ body.subpage,
   visibility: hidden;
 }
 
-.contact-list a.typing {
-  border-bottom-color: transparent;
-}
-
 @keyframes type-blink {
   50% { opacity: 0; }
-}
-
-/* About: link to the résumé under the text */
-.about-resume a {
-  color: #eee;
-  text-decoration: none;
-  border-bottom: 1px solid #444;
-}
-
-.about-resume a:hover {
-  border-bottom-color: #eee;
 }
 
 /* galleries without labels: just the photo, no line under it */
@@ -454,13 +428,6 @@ body * {
 /* A writing's own page */
 .writing-back {
   margin-bottom: 1rem;
-}
-.writing-back a {
-  color: #aaa;
-  text-decoration: none;
-}
-.writing-back a:hover {
-  color: #fff;
 }
 /* the writing itself: short lines, room between them, and normal capitals, for easy reading */
 .subpage .writing-text {
@@ -488,4 +455,26 @@ body * {
 .writing-text,
 .writing-text * {
   text-transform: none !important;
+}
+
+/* text links (About text, résumé, contact details, back to Philosophy): one look everywhere,
+   a dim line under them that lights up white with the text on hover */
+.subpage .markdown-text a,
+.about-resume a,
+.contact-list a,
+.writing-back a {
+  color: #ddd;
+  text-decoration: none;
+  border-bottom: 1px solid #555;
+  transition: color 0.15s, border-color 0.15s;
+}
+.subpage .markdown-text a:hover,
+.about-resume a:hover,
+.contact-list a:hover,
+.writing-back a:hover {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+.contact-list a.typing {
+  border-bottom-color: transparent;
 }
