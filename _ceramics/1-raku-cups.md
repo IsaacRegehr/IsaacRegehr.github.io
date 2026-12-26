@@ -6,6 +6,6 @@
 # Pieces show in the order of their file names (1-..., 2-...).
 title: Raku Pieces
 image: raku-cups.jpg
-price: "$XX"
-sold: no
+price: ""
+sold: yes
 ---

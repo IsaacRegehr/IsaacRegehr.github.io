@@ -6,6 +6,6 @@
 # Pieces show in the order of their file names (1-..., 2-...).
 title: Nerikomi Mug
 image: mug-and-saucer.jpg
-price: "$XX"
-sold: no
+price: "$25"
+sold: yes
 ---
