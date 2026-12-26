@@ -1,5 +1,5 @@
 {% comment %}
-  The Contact page. The details come from _config.yml; an empty one is hidden.
+  The Contact page. The details come from _contact/contact.md; an empty one is hidden.
 {% endcomment %}
 <div class="section-wrapper">
     <section class="section contact" id="contact">
@@ -12,22 +12,19 @@
                 setTimeout(function () { document.documentElement.classList.remove('type-wait'); }, 2000);
             }
         </script>
+        {% assign c = site.contact | first %}
         <dl class="contact-list">
-            {% if site.email and site.email != "" %}
+            {% if c.email and c.email != "" %}
             <dt>Email</dt>
-            <dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
+            <dd><a href="mailto:{{ c.email }}">{{ c.email }}</a></dd>
             {% endif %}
-            {% if site.phone and site.phone != "" %}
+            {% if c.phone and c.phone != "" %}
             <dt>Phone</dt>
-            <dd><a href="tel:{{ site.phone | remove: ' ' | remove: '-' }}">{{ site.phone }}</a></dd>
+            <dd><a href="tel:{{ c.phone | remove: ' ' | remove: '-' }}">{{ c.phone }}</a></dd>
             {% endif %}
-            {% if site.linkedin_url and site.linkedin_url != "" %}
+            {% if c.linkedin and c.linkedin != "" %}
             <dt>LinkedIn</dt>
-            <dd><a href="{{ site.linkedin_url }}" target="_blank" rel="noopener">{{ site.linkedin_url | remove: "https://" | remove: "www." | split: "/" | join: "/" }}</a></dd>
-            {% endif %}
-            {% if site.instagram_username and site.instagram_username != "" %}
-            <dt>Instagram</dt>
-            <dd><a href="https://www.instagram.com/{{ site.instagram_username }}" target="_blank" rel="noopener">@{{ site.instagram_username }}</a></dd>
+            <dd><a href="{{ c.linkedin }}" target="_blank" rel="noopener">{{ c.linkedin | remove: "https://" | remove: "www." | split: "/" | join: "/" }}</a></dd>
             {% endif %}
         </dl>
     </section>

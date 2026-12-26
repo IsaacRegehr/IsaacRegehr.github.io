@@ -3,13 +3,13 @@
         <div id="about-text">
             <div class="section-heading">About</div>
             {% comment %} links to other websites open in a new tab {% endcomment %}
+            {% assign about = site.about | first %}
             <div class="about-body">
-                {% if site.profile_picture %}
-                <img src="{{ site.profile_picture | relative_url }}" class="about-photo" alt="{{ site.title }}"/>
+                {% if about.photo and about.photo != "" %}
+                <img src="{{ about.photo | prepend: '/files/' | relative_url }}" class="about-photo" alt="{{ site.title }}"/>
                 {% endif %}
                 <div class="paragraph-text markdown-text">
                     {% for doc in site.about %}{{ doc.content | markdownify | replace: '<a href="http', '<a target="_blank" rel="noopener" href="http' }}{% endfor %}
-                    {% assign about = site.about | first %}
                     {% if about.resume and about.resume != "" %}
                         {% if about.resume contains "://" %}
                             {% assign resume = about.resume %}

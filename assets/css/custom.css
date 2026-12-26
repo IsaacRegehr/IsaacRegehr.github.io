@@ -450,3 +450,41 @@ body,
 body * {
   text-transform: lowercase !important;
 }
+
+/* A writing's own page */
+.writing-back {
+  margin-bottom: 1rem;
+}
+.writing-back a {
+  color: #aaa;
+  text-decoration: none;
+}
+.writing-back a:hover {
+  color: #fff;
+}
+/* the writing itself: short lines, room between them, and normal capitals, for easy reading */
+.subpage .writing-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #e6e6e6;
+  max-width: 40rem;
+  margin: 2rem auto;
+}
+.writing-text p {
+  margin: 0 0 1.5em;
+}
+.writing-back {
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* words to check, marked [? like this ?] in the Markdown */
+.check {
+  color: #ff5a5a;
+}
+
+/* the writings keep their own capitals */
+.writing-text,
+.writing-text * {
+  text-transform: none !important;
+}

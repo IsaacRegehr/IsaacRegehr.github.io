@@ -7,7 +7,7 @@
         <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="active"{% endif %}>About</a>
         <a href="{{ '/ceramics/' | relative_url }}"{% if page.url == '/ceramics/' %} class="active"{% endif %}>Ceramics</a>
         <a href="{{ '/printmaking/' | relative_url }}"{% if page.url == '/printmaking/' %} class="active"{% endif %}>Printmaking</a>
-        <a href="{{ '/philosophy/' | relative_url }}"{% if page.url == '/philosophy/' %} class="active"{% endif %}>Philosophy</a>
+        <a href="{{ '/philosophy/' | relative_url }}"{% if page.url contains '/philosophy/' %} class="active"{% endif %}>Philosophy</a>
         <a href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} class="active"{% endif %}>Contact</a>
     </nav>
 </header>

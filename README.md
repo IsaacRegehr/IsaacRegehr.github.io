@@ -8,7 +8,9 @@
 - **Ceramics:** one file per piece in `_ceramics/`
 - **Printmaking:** one file per print in `_printmaking/`
 - **Philosophy:** one file per writing in `_philosophy/`
-- **Name, contact details (email, phone, LinkedIn, Instagram), profile photo:** `_config.yml`
+- **Name:** `_config.yml`
+- **Contact details (email, phone, LinkedIn):** `_contact/contact.md`
+- **Profile photo:** put it in `files/`, and set `photo:` at the top of `_about/about.md`
 - **Résumé:** put the PDF in `files/`, and set `resume:` at the top of `_about/about.md`
 
 Don't touch the other folders.
@@ -41,6 +43,19 @@ A short summary.
 ```
 
 For a PDF: put it in `files/writings/` and write `link: my-essay.pdf`
+
+To give a writing its own page on the site, leave out `link:` and write the whole text below the dashes. The summary then goes in `blurb:`:
+
+```
+---
+title: On Time
+blurb: A short summary.
+date: 2025-03-14
+---
+The whole writing goes here.
+```
+
+Text between `[?` and `?]` shows in red, to mark a word that needs checking.
 
 ## Tips
 

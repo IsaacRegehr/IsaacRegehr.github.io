@@ -6,7 +6,9 @@
             <div class="blogs-wrapper">
                 {% assign writings = site.philosophy | sort: "date" | reverse %}
                 {% for writing in writings %}
-                {% if writing.link contains "://" %}
+                {% if writing.link == nil or writing.link == "" %}
+                    {% assign url = writing.url | relative_url %}
+                {% elsif writing.link contains "://" %}
                     {% assign url = writing.link %}
                 {% else %}
                     {% assign url = writing.link | prepend: "/files/writings/" | relative_url %}
@@ -14,7 +16,12 @@
                 <a class="blog-post" href="{{ url }}">
                     <div class="blog-link">
                         <h3>{{ writing.title }}</h3>
-                        {% assign blurb = writing.content | strip %}
+                        {% comment %} a writing with its own page uses blurb:; a link uses the text below the dashes {% endcomment %}
+                        {% if writing.link == nil or writing.link == "" %}
+                            {% assign blurb = writing.blurb | strip %}
+                        {% else %}
+                            {% assign blurb = writing.content | strip %}
+                        {% endif %}
                         {% if blurb != "" %}
                         <div class="paragraph-text-normal writing-blurb">{{ blurb | markdownify }}</div>
                         {% endif %}

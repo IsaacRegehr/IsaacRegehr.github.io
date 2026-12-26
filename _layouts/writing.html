@@ -1,0 +1,18 @@
+---
+layout: page
+---
+{% comment %}
+  A writing with its own page (a file in _philosophy/ with no link:).
+  Text between [? and ?] shows in red, to mark words to check.
+{% endcomment %}
+<div class="section-wrapper">
+    <section class="section writing">
+        <div class="full-width">
+            <p class="writing-back"><a href="{{ '/philosophy/' | relative_url }}">&larr; Philosophy</a></p>
+            <div class="section-heading">{{ page.title }}</div>
+            <div class="paragraph-text markdown-text writing-text">
+                {{ content | replace: "[?", '<span class="check">' | replace: "?]", "</span>" }}
+            </div>
+        </div>
+    </section>
+</div>

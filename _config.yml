@@ -4,14 +4,7 @@
 # ---------------------------------------------------------------
 title: Isaac Regehr
 
-# Shown on the Contact page
-email: "is.cr.re.06@gmail.com"
-phone: "385 209 9004"
-linkedin_url: "https://www.linkedin.com/in/isaac-regehr-319ab9394/"
-instagram_username: ""
-
-# Your photo on the About page. Put the file in files/
-profile_picture: files/profile.jpg
+# The About and Contact pages are edited in _about/about.md and _contact/contact.md
 
 # Moving background: "ascii" (windows in text), "glass" (stained glass), "canopy" (trees from below) or "blobs" (wavy rings)
 background: ascii
@@ -25,9 +18,18 @@ exclude: [README.md, Gemfile, Gemfile.lock, LICENSE, vendor/bundle]
 collections:
   about:
     output: false
+  contact:
+    output: false
   ceramics:
     output: false
   printmaking:
     output: false
   philosophy:
-    output: false
+    output: true
+    permalink: /philosophy/:name/
+
+defaults:
+  - scope:
+      type: philosophy
+    values:
+      layout: writing
