@@ -4,6 +4,8 @@
   include.folder = where the photos live, under assets/images/
   include.title  = the heading
   include.labels = "no" to show only the photos (titles are still used as alt text)
+  include.inquiries = "yes" to add a line under the photos: email (from _contact/contact.md) for purchasing
+  Each piece can have: title, a description (the text below its dashes), price, and sold (yes or no).
 {% endcomment %}
 <div class="section-wrapper">
     <section class="section gallery" id="{{ include.folder }}">
@@ -11,26 +13,44 @@
             <div class="section-heading">{{ include.title }}</div>
 
             <div class="gallery-grid">
-                {% assign pieces = include.items | sort: "date" | reverse %}
+                {% comment %} pieces show in the order of their file names {% endcomment %}
+                {% assign pieces = include.items %}
                 {% for piece in pieces %}
                 {% assign photo = piece.image | prepend: "/" | prepend: include.folder | prepend: "/files/" | relative_url %}
                 <div class="card radius shadowDepth1{% if include.labels == "no" %} photo-only{% endif %}">
                     <div class="card__image gallery-image border-tlr-radius">
                         <a href="{{ photo }}">
-                            <img src="{{ photo }}" alt="{{ piece.title }}" loading="lazy" class="border-tlr-radius">
+                            <img src="{{ photo }}" alt="{% if piece.title and piece.title != "" %}{{ piece.title }}{% else %}{{ include.title }}{% endif %}" loading="lazy" class="border-tlr-radius">
                         </a>
                     </div>
-                    {% if include.labels != "no" %}
+                    {% assign blurb = piece.content | strip %}
+                    {% assign has_price = false %}{% if piece.price and piece.price != "" %}{% assign has_price = true %}{% endif %}
+                    {% assign has_title = false %}{% if piece.title and piece.title != "" %}{% assign has_title = true %}{% endif %}
+                    {% if include.labels != "no" %}{% if has_title or blurb != "" or has_price or piece.sold == true or piece.sold == false %}
                     <div class="card__content card__padding">
                         <article class="card__article">
-                            <h2>{{ piece.title }}</h2>
-                            <div class="paragraph-text-normal">{{ piece.content | markdownify }}</div>
+                            {% if has_title %}<h2>{{ piece.title }}</h2>{% endif %}
+                            {% if blurb != "" %}<div class="paragraph-text-normal">{{ blurb | markdownify }}</div>{% endif %}
+                            {% comment %} price, and a tag: "sold" (sold: yes) or "available" (sold: no) {% endcomment %}
+                            {% if has_price or piece.sold == true or piece.sold == false %}
+                            <div class="piece-sale{% if piece.sold == true %} is-sold{% endif %}">
+                                {% if has_price %}<span class="piece-price">{{ piece.price }}</span>{% endif %}
+                                {% if piece.sold == true %}<span class="piece-tag">Sold</span>
+                                {% elsif piece.sold == false %}<span class="piece-tag">Available</span>{% endif %}
+                            </div>
+                            {% endif %}
                         </article>
                     </div>
-                    {% endif %}
+                    {% endif %}{% endif %}
                 </div>
                 {% endfor %}
             </div>
+            {% if include.inquiries == "yes" %}
+            {% assign contact = site.contact | first %}
+            {% if contact.email and contact.email != "" %}
+            <p class="gallery-note">For purchasing inquiries, email <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>.</p>
+            {% endif %}
+            {% endif %}
         </div>
     </section>
 </div>

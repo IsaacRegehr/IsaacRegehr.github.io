@@ -24,10 +24,16 @@ Don't touch the other folders.
 ---
 title: Blue Bowl
 image: blue-bowl.jpg
-date: 2025-03-14
+price: "$40"
+sold: no
 ---
 Stoneware, blue glaze.
 ```
+
+- `sold: yes` shows a red "sold" tag and crosses out the price; `sold: no` shows "available".
+- Leave a line empty (`title: ""`, `price: ""`) or delete `sold:` to hide it.
+- Pieces show in the order of their file names: `1-raku-cups.md` comes before `2-blue-cup.md`. Rename the files to change the order.
+- The line under the Ceramics photos about buying uses the email in `_contact/contact.md`.
 
 ## Add a writing
 
@@ -62,7 +68,7 @@ Text between `[?` and `?]` shows in red, to mark a word that needs checking.
 - Keep the `---` lines.
 - Put a space after each `:`
 - File names: no spaces, no capitals. `blue-bowl.jpg`, not `Blue Bowl.JPG`
-- Newest `date` shows first.
+- Writings: newest `date` shows first.
 
 ## Publish your changes
 
