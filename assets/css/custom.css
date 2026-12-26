@@ -499,6 +499,12 @@ body * {
   border: 1px solid #555;
   border-radius: 999px;
   color: #bbb;
+  margin-left: auto; /* stays on the right, even with no price */
+}
+/* "available" in green, "sold" in red */
+.piece-sale:not(.is-sold) .piece-tag {
+  border-color: #4cc46a;
+  color: #4cc46a;
 }
 .is-sold .piece-price {
   color: #777;
