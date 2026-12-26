@@ -48,7 +48,7 @@
             {% if include.inquiries == "yes" %}
             {% assign contact = site.contact | first %}
             {% if contact.email and contact.email != "" %}
-            <p class="gallery-note">For purchasing inquiries, email <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>.</p>
+            <p class="gallery-note">For purchasing questions, email <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>.</p>
             {% endif %}
             {% endif %}
         </div>
