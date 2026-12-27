@@ -4,7 +4,7 @@
 # sold: yes or no.
 # A description, if you want one, goes below the second line of dashes.
 # Pieces show in the order of their file names (1-..., 2-...).
-title: ""
+title: "Swirl Pieces"
 image: vases-on-a-dish.jpg
 price: "$20"
 sold: yes
